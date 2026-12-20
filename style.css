@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #111d31, #080d18);
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#home {
+  background:
+    radial-gradient(ellipse at 50% 75%, #264d59, transparent 55%),
+    linear-gradient(#101d35, #080d18);
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(30px, 8vw, 65px);
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: #ffad32;
+}
+
+.subtitle {
+  color: #a8b8c9;
+  margin-top: 12px;
+  letter-spacing: 3px;
+}
+
+.hero-car {
+  font-size: 110px;
+  margin: 35px;
+  filter: drop-shadow(0 15px 12px #000);
+}
+
+button {
+  border: 0;
+  background: linear-gradient(135deg, #ffca52, #f07819);
+  color: #17100a;
+  padding: 14px 35px;
+  margin: 8px;
+  font-family: Orbitron, sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #9b4710;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #9b4710;
+}
+
+button.secondary {
+  background: #24354c;
+  color: white;
+  box-shadow: 0 5px 0 #101a29;
+}
+
+.small {
+  color: #8495aa;
+  margin-top: 25px;
+}
+
+#garage {
+  background: linear-gradient(150deg, #172943, #080d18);
+  padding: 25px;
+}
+
+#garage h1,
+.overlay h1 {
+  font-family: Orbitron, sans-serif;
+  color: #ffbb45;
+  margin-bottom: 25px;
+}
+
+.garage-car {
+  font-size: 90px;
+  margin: 15px;
+}
+
+.upgrade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(90%, 400px);
+  padding: 12px;
+  margin: 7px;
+  background: #1d2d43;
+  border: 1px solid #354a61;
+  border-radius: 10px;
+}
+
+.upgrade button {
+  padding: 10px;
+  font-size: 11px;
+  margin: 0;
+}
+
+#game {
+  background: #152c40;
+}
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  right: 65px;
+  display: flex;
+  justify-content: space-between;
+  font-family: Orbitron, sans-serif;
+  font-size: 13px;
+  text-shadow: 0 2px 5px #000;
+}
+
+.bars {
+  position: absolute;
+  z-index: 3;
+  top: 42px;
+  left: 14px;
+  width: 155px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  margin: 6px 0;
+  font-weight: bold;
+}
+
+.bar {
+  width: 100px;
+  height: 8px;
+  background: #18202b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  width: 100%;
+  background: #65e58a;
+  transition: width .15s;
+}
+
+#nitroFill {
+  background: #42d9ff;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pause {
+  position: absolute;
+  top: 65px;
+  right: 10px;
+  z-index: 4;
+  padding: 8px 13px;
+  margin: 0;
+}
+
+.controls {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.controls button {
+  pointer-events: auto;
+  width: 65px;
+  height: 60px;
+  padding: 0;
+  font-size: 17px;
+  border-radius: 15px;
+  touch-action: none;
+}
+
+.controls #nitroBtn {
+  width: 85px;
+  background: linear-gradient(135deg, #54e5ff, #1687d9);
+  box-shadow: 0 5px 0 #07528a;
+}
+
+.overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #07101ddd;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.overlay p {
+  font-size: 20px;
+  margin: 8px;
+}
+
+@media (max-width: 600px) {
+  .logo {
+    font-size: 34px;
+  }
+
+  .controls button {
+    width: 58px;
+    height: 55px;
+  }
+}
