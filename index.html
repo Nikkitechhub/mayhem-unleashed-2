@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offroad Legends</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <section id="home" class="screen active">
+      <div class="logo">OFFROAD <span>LEGENDS</span></div>
+      <p class="subtitle">Conquer the impossible terrain</p>
+      <div class="hero-car">4×4</div>
+      <button id="playBtn">START RACE</button>
+      <button id="garageBtn" class="secondary">GARAGE</button>
+      <p class="small">Collect coins • Upgrade your vehicle • Explore</p>
+    </section>
+
+    <section id="garage" class="screen">
+      <h1>YOUR GARAGE</h1>
+      <div class="garage-car">🚙</div>
+      <p>Coins: <b id="garageCoins">0</b></p>
+      <div class="upgrade">
+        <span>Engine</span>
+        <button data-upgrade="engine">Upgrade <b id="engineCost">50</b></button>
+      </div>
+      <div class="upgrade">
+        <span>Tyres</span>
+        <button data-upgrade="tyres">Upgrade <b id="tyresCost">50</b></button>
+      </div>
+      <div class="upgrade">
+        <span>Fuel Tank</span>
+        <button data-upgrade="fuel">Upgrade <b id="fuelCost">50</b></button>
+      </div>
+      <button id="garageBack" class="secondary">BACK</button>
+    </section>
+
+    <section id="game" class="screen">
+      <header class="hud">
+        <div>🪙 <span id="coins">0</span></div>
+        <div>📏 <span id="distance">0</span> m</div>
+        <div>⚡ <span id="speed">0</span></div>
+      </header>
+
+      <div class="bars">
+        <div class="bar-row">FUEL <div class="bar"><div id="fuelFill"></div></div></div>
+        <div class="bar-row">NITRO <div class="bar"><div id="nitroFill"></div></div></div>
+      </div>
+
+      <canvas id="gameCanvas"></canvas>
+
+      <button id="pauseBtn" class="pause">Ⅱ</button>
+
+      <div class="controls">
+        <button id="brakeBtn">◀</button>
+        <button id="nitroBtn">NITRO</button>
+        <button id="gasBtn">▶</button>
+      </div>
+
+      <div id="pauseOverlay" class="overlay">
+        <h1>PAUSED</h1>
+        <button id="resumeBtn">RESUME</button>
+        <button id="restartBtn" class="secondary">RESTART</button>
+        <button id="homeBtn" class="secondary">HOME</button>
+      </div>
+
+      <div id="resultOverlay" class="overlay">
+        <h1>RACE OVER</h1>
+        <p>Distance: <b id="finalDistance">0</b> m</p>
+        <p>Coins earned: <b id="finalCoins">0</b></p>
+        <button id="againBtn">PLAY AGAIN</button>
+        <button id="resultHomeBtn" class="secondary">HOME</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
